@@ -1,0 +1,709 @@
+/* ==========================================================================
+   🌸 Cozy Vintage Girly Journal - Design System & Custom Styles 🌸
+   ========================================================================== */
+
+/* --- Harmonious Vintage Color Palette & Tokens --- */
+:root {
+  --bg-creamy: #fcf8f2;      /* Soft warm linen */
+  --bg-desk: #f5ede3;        /* Vintage wood-beige desk backdrop */
+  --paper-cream: #fffdfa;    /* Crisp letter paper */
+  --paper-aged: #f7ebd9;     /* Aged scrapbook paper */
+  
+  --rose-soft: #f4c7c3;      /* Pastel pink rose */
+  --rose-blush: #fce8e6;     /* Super soft blush pink */
+  --rose-dusty: #d4938d;     /* Deep dusty rose border */
+  --rose-dark: #b86b64;      /* Romantic maroon accent */
+  
+  --sage-green: #cbd5c0;    /* Vintage sage green */
+  --sage-dark: #8c9b7d;     /* Deep antique green */
+  --ink-brown: #4a3c3b;      /* Antique warm sepia/brown text (Gentle replacement for black) */
+  --ink-light: #8c7a78;     /* Faded sepia for subtitles */
+  
+  --shadow-soft: 0 8px 30px rgba(74, 60, 59, 0.08);
+  --shadow-card: 0 4px 15px rgba(74, 60, 59, 0.06);
+  --border-vintage: 2px double var(--rose-dusty);
+}
+
+/* --- Base & Reset --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  color: var(--ink-brown);
+  background-color: var(--bg-desk);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Elegant Retro Background Pattern */
+.vintage-bg-girly {
+  background-image: 
+    radial-gradient(var(--rose-blush) 15%, transparent 16%),
+    radial-gradient(var(--rose-blush) 15%, transparent 16%);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  background-color: var(--bg-desk);
+}
+
+/* --- Typography --- */
+.elegant-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--rose-dark);
+}
+
+.handwritten-subtitle {
+  font-family: 'Sacramento', cursive;
+  font-size: 1.8rem;
+  color: var(--ink-light);
+  margin-top: 5px;
+}
+
+.handwritten-heading {
+  font-family: 'Sacramento', cursive;
+  font-size: 2.5rem;
+  color: var(--rose-dark);
+}
+
+.vintage-link {
+  color: var(--rose-dark);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--rose-soft);
+  transition: all 0.3s ease;
+}
+
+.vintage-link:hover {
+  color: var(--ink-brown);
+  border-bottom-style: solid;
+}
+
+/* --- Shared Layouts & Buttons --- */
+.wax-stamp-btn {
+  display: inline-block;
+  background-color: var(--rose-soft);
+  color: var(--ink-brown);
+  border: 1px solid var(--rose-dusty);
+  border-radius: 30px;
+  padding: 12px 28px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(212, 147, 141, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  outline: none;
+}
+
+.wax-stamp-btn span {
+  position: relative;
+  z-index: 2;
+}
+
+/* Ribbon stamp hover effect */
+.wax-stamp-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--rose-dusty);
+  z-index: 1;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease-out;
+}
+
+.wax-stamp-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(212, 147, 141, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+.wax-stamp-btn:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.wax-stamp-btn:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 2px 5px rgba(212, 147, 141, 0.2);
+}
+
+.wax-stamp-btn.mini-btn {
+  padding: 6px 16px;
+  font-size: 0.85rem;
+}
+
+.wax-stamp-btn.register-theme {
+  background-color: var(--sage-green);
+  border-color: var(--sage-dark);
+  box-shadow: 0 4px 10px rgba(140, 155, 125, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+}
+
+.wax-stamp-btn.register-theme::before {
+  background-color: var(--sage-dark);
+}
+
+.wax-stamp-btn.register-theme:hover {
+  color: #fff;
+}
+
+/* Divider styling */
+.floral-divider {
+  border: 0;
+  height: 12px;
+  background-image: radial-gradient(circle, var(--rose-soft) 2px, transparent 3px);
+  background-size: 15px 12px;
+  background-position: center;
+  opacity: 0.8;
+  margin: 15px 0;
+}
+
+
+/* ==========================================================================
+   🔒 1. Authentication View Layout (auth.html)
+   ========================================================================== */
+.auth-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* Beautiful Envelope Container */
+.envelope-card {
+  background-color: var(--bg-creamy);
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 147, 141, 0.25);
+  box-shadow: var(--shadow-soft), 0 0 0 10px var(--paper-cream);
+  padding: 40px 35px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+/* Elegant wax seal ornament */
+.wax-seal-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--rose-soft);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px dashed var(--rose-dusty);
+  font-size: 1.2rem;
+  box-shadow: 0 2px 5px rgba(74, 60, 59, 0.1);
+  transform: rotate(-10deg);
+}
+
+.vintage-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.envelope-ribbon {
+  height: 4px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--rose-soft),
+    var(--rose-soft) 10px,
+    var(--paper-cream) 10px,
+    var(--paper-cream) 20px,
+    var(--sage-green) 20px,
+    var(--sage-green) 30px
+  );
+  margin-bottom: 25px;
+  border-radius: 2px;
+}
+
+/* Input Fields */
+.input-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--ink-brown);
+}
+
+.input-group input, .vintage-textarea {
+  background-color: var(--paper-cream);
+  border: 1px solid var(--rose-soft);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--ink-brown);
+  transition: all 0.3s ease;
+  box-shadow: inset 0 1px 3px rgba(74, 60, 59, 0.03);
+  outline: none;
+}
+
+.input-group input:focus, .vintage-textarea:focus {
+  border-color: var(--rose-dusty);
+  box-shadow: 0 0 0 3px var(--rose-blush);
+  background-color: #fff;
+}
+
+/* Form switch and footer styling */
+.form-footer {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 0.9rem;
+  color: var(--ink-light);
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+  color: var(--rose-dark);
+}
+
+.section-desc {
+  font-size: 0.9rem;
+  color: var(--ink-light);
+  margin-bottom: 20px;
+}
+
+
+/* ==========================================================================
+   📖 2. Journal Dashboard Layout (index.html)
+   ========================================================================== */
+.diary-app-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Vintage Navigation Bar */
+.vintage-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: var(--bg-creamy);
+  border: var(--border-vintage);
+  border-radius: 10px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.nav-branding {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-icon {
+  font-size: 1.5rem;
+}
+
+.nav-title {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.nav-user-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.welcome-user {
+  font-size: 0.95rem;
+  color: var(--ink-brown);
+}
+
+/* --- Dynamic Book Frame --- */
+.vintage-book {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--paper-cream);
+  border-radius: 16px;
+  box-shadow: 
+    0 15px 40px rgba(74, 60, 59, 0.12),
+    0 0 0 10px var(--bg-creamy),
+    0 0 0 12px var(--rose-soft);
+  position: relative;
+  overflow: hidden;
+  min-height: 600px;
+}
+
+/* Book Central Spine (creates 3D book look) */
+.book-spine {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(74, 60, 59, 0.1) 0%,
+    rgba(74, 60, 59, 0.25) 45%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(74, 60, 59, 0.25) 55%,
+    rgba(74, 60, 59, 0.1) 100%
+  );
+  border-left: 1px solid rgba(74, 60, 59, 0.05);
+  border-right: 1px solid rgba(74, 60, 59, 0.05);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Book Split Pages */
+.book-page {
+  padding: 40px 50px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-y: auto;
+}
+
+.left-page {
+  border-right: 1px dashed var(--rose-soft);
+  padding-right: 60px;
+}
+
+.right-page {
+  padding-left: 60px;
+  background-color: var(--paper-cream);
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+}
+
+.page-date, .page-counter {
+  font-size: 0.9rem;
+  color: var(--ink-light);
+  font-style: italic;
+}
+
+/* Textarea Lined Paper Background */
+.vintage-textarea {
+  resize: vertical;
+  background-image: linear-gradient(var(--paper-cream) 95%, #f4e8d8 95%);
+  background-size: 100% 28px;
+  line-height: 28px;
+  padding: 10px 15px;
+  border-color: var(--rose-soft);
+  width: 100%;
+  outline: none;
+}
+
+/* --- Mood Selector Layout --- */
+.mood-section {
+  margin: 20px 0;
+}
+
+.mood-section label {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.mood-picker {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.mood-option {
+  cursor: pointer;
+}
+
+.mood-option input {
+  display: none; /* Hide standard radio button */
+}
+
+.mood-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-creamy);
+  border: 1px solid var(--rose-soft);
+  border-radius: 10px;
+  padding: 10px 5px;
+  text-align: center;
+  font-size: 1.3rem;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mood-box small {
+  font-size: 0.7rem;
+  color: var(--ink-light);
+  margin-top: 3px;
+  font-family: 'Quicksand', sans-serif;
+}
+
+/* Selected mood state */
+.mood-option input:checked + .mood-box {
+  background-color: var(--rose-blush);
+  border-color: var(--rose-dusty);
+  transform: scale(1.08) rotate(-2deg);
+  box-shadow: 0 4px 8px rgba(212, 147, 141, 0.2);
+}
+
+
+/* ==========================================================================
+   📝 3. Diary Entries / Scrapbook Cards (Right Page)
+   ========================================================================== */
+.entries-scroll-view {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 10px;
+  max-height: 480px;
+}
+
+.entries-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding-top: 10px;
+}
+
+/* Washi-Tape Scrap Paper Card */
+.diary-card {
+  background-color: var(--bg-creamy);
+  border-radius: 4px;
+  border-left: 3px solid var(--rose-soft);
+  box-shadow: var(--shadow-card);
+  padding: 20px 22px;
+  position: relative;
+  transition: all 0.3s ease;
+  transform: rotate(0.5deg);
+}
+
+/* Alternating rotation to mimic actual scraps of paper */
+.diary-card:nth-child(even) {
+  transform: rotate(-0.5deg);
+  border-left-color: var(--sage-green);
+}
+
+/* Washi Tape styling */
+.diary-card::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+  width: 80px;
+  height: 22px;
+  background-color: rgba(252, 240, 218, 0.65);
+  box-shadow: 0 1px 2px rgba(74, 60, 59, 0.05);
+  border-left: 1px dashed rgba(74, 60, 59, 0.1);
+  border-right: 1px dashed rgba(74, 60, 59, 0.1);
+}
+
+.diary-card:hover {
+  transform: translateY(-3px) scale(1.01) rotate(0deg);
+  box-shadow: 0 8px 20px rgba(74, 60, 59, 0.08);
+}
+
+/* Diary Card Elements */
+.diary-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.diary-card-date {
+  font-size: 0.8rem;
+  color: var(--ink-light);
+  font-weight: bold;
+}
+
+.diary-card-mood {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 3px 8px;
+  font-size: 0.85rem;
+  border: 1px solid var(--rose-soft);
+}
+
+.diary-card-content {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink-brown);
+  white-space: pre-line;
+  margin-bottom: 12px;
+}
+
+.diary-card-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.delete-entry-btn {
+  background: none;
+  border: none;
+  color: var(--ink-light);
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.delete-entry-btn:hover {
+  color: var(--rose-dark);
+  background-color: var(--rose-blush);
+}
+
+
+/* ==========================================================================
+   📣 Utility Elements, Alerts, Loader
+   ========================================================================== */
+.alert-banner {
+  background-color: var(--rose-blush);
+  border: 1px solid var(--rose-dusty);
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  color: var(--rose-dark);
+  text-align: center;
+  animation: slideDown 0.3s ease-out;
+}
+
+.alert-banner.success {
+  background-color: #eaf2e3;
+  border-color: var(--sage-green);
+  color: var(--sage-dark);
+}
+
+.alert-banner.hidden {
+  display: none !important;
+}
+
+/* Loading Overlay for Auth Verify */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-desk);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.spinner {
+  font-size: 3rem;
+  animation: float 2s infinite ease-in-out;
+}
+
+.entries-loading {
+  text-align: center;
+  padding: 40px 0;
+  color: var(--ink-light);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ink-light);
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.empty-subtext {
+  font-size: 0.85rem;
+  margin-top: 8px;
+  opacity: 0.8;
+}
+
+.cozy-footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 0.8rem;
+  color: var(--ink-light);
+  margin-top: auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- Keyframe Animations --- */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(15deg); }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* --- Responsive Adaptations --- */
+@media (max-width: 900px) {
+  .vintage-book {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  
+  .book-spine {
+    display: none;
+  }
+
+  .left-page {
+    border-right: none;
+    border-bottom: 1px dashed var(--rose-soft);
+    padding-right: 30px;
+    padding-left: 30px;
+  }
+
+  .right-page {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}

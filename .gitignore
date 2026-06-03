@@ -1,0 +1,5 @@
+node_modules/
+users.json
+journal.json
+.DS_Store
+*.log

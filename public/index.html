@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozy Vintage Journal</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Elegant Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quicksand:wght@300..700&family=Sacramento&display=swap" rel="stylesheet">
+</head>
+<body class="vintage-bg-girly">
+  <!-- Auth verification blocking element (will hide if authorized) -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="spinner">🌸</div>
+    <p class="handwritten-subtitle">Opening your private journal...</p>
+  </div>
+
+  <div class="diary-app-container hidden" id="app-container">
+    <!-- Vintage Header Ribbon (Navigation) -->
+    <nav class="vintage-nav">
+      <div class="nav-branding">
+        <span class="nav-icon">📖</span>
+        <span class="elegant-title nav-title">My Heart's Ledger</span>
+      </div>
+      <div class="nav-user-controls">
+        <span class="welcome-user">Welcome, <strong id="display-username">Dearest</strong> 🌸</span>
+        <button id="logout-btn" class="wax-stamp-btn mini-btn">
+          <span>Lock Diary</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Book Container -->
+    <main class="vintage-book">
+      <div class="book-spine"></div>
+      
+      <!-- Left Page: Write Entry -->
+      <section class="book-page left-page">
+        <div class="page-content">
+          <div class="page-header">
+            <h2 class="handwritten-heading">Dearest Journal, Today...</h2>
+            <span class="page-date" id="current-date">June 3, 2026</span>
+          </div>
+          
+          <hr class="floral-divider">
+
+          <form id="entry-form">
+            <div class="input-group">
+              <label for="entry-content">Share your secret thoughts, dreams, or memories:</label>
+              <textarea id="entry-content" class="vintage-textarea" placeholder="Today, my heart felt..." required rows="9"></textarea>
+            </div>
+
+            <!-- Mood Picker -->
+            <div class="mood-section">
+              <label>Select Current Mood:</label>
+              <div class="mood-picker">
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="happy" checked>
+                  <span class="mood-box" title="Happy">☀️<br><small>Happy</small></span>
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="cozy">
+                  <span class="mood-box" title="Cozy">☕<br><small>Cozy</small></span>
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="dreamy">
+                  <span class="mood-box" title="Dreamy">🌙<br><small>Dreamy</small></span>
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="reflective">
+                  <span class="mood-box" title="Reflective">🍂<br><small>Thoughtful</small></span>
+                </label>
+                <label class="mood-option">
+                  <input type="radio" name="mood" value="sad">
+                  <span class="mood-box" title="Sad">🌧️<br><small>Sad</small></span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="wax-stamp-btn submit-entry-btn">
+              <span>Press Into Diary</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right Page: View Entries -->
+      <section class="book-page right-page">
+        <div class="page-content">
+          <div class="page-header">
+            <h2 class="handwritten-heading">Past Pages</h2>
+            <span class="page-counter" id="entries-count">0 moments saved</span>
+          </div>
+          
+          <hr class="floral-divider">
+
+          <div id="toast-banner" class="alert-banner hidden"></div>
+
+          <!-- Entries Container with beautiful scrapbook aesthetics -->
+          <div class="entries-scroll-view" id="entries-container">
+            <!-- Loading Indicator inside scroll view -->
+            <div id="entries-loading" class="entries-loading">
+              <p>Gathering pages... 🌸</p>
+            </div>
+            
+            <!-- Empty state -->
+            <div id="empty-state" class="empty-state hidden">
+              <div class="empty-icon">🍂</div>
+              <p class="handwritten-subtitle">The pages are quiet and blank...</p>
+              <p class="empty-subtext">Write something on the left page to capture this beautiful moment forever.</p>
+            </div>
+
+            <!-- Notes get dynamically added here -->
+            <div id="entries-list" class="entries-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="cozy-footer">
+    <p>© 2026 Crafted with 🌸 and vintage lace</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

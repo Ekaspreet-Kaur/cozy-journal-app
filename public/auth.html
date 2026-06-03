@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozy Vintage Journal - Sign In</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Elegant Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quicksand:wght@300..700&family=Sacramento&display=swap" rel="stylesheet">
+</head>
+<body class="vintage-bg-girly">
+  <div class="auth-wrapper">
+    <!-- Outer Envelope Frame -->
+    <div class="envelope-card">
+      <div class="wax-seal-badge">🌸</div>
+      
+      <header class="vintage-header">
+        <h1 class="elegant-title">Cozy Journal</h1>
+        <p class="handwritten-subtitle">Write your heart, keep your memories...</p>
+      </header>
+
+      <div class="envelope-ribbon"></div>
+
+      <!-- Notification banner -->
+      <div id="alert-banner" class="alert-banner hidden"></div>
+
+      <!-- Login Section -->
+      <section id="login-section" class="form-container">
+        <h2 class="section-title">Dearest Journal, Welcome Back</h2>
+        <p class="section-desc">Open your little vintage book and pour your thoughts.</p>
+        
+        <form id="login-form">
+          <div class="input-group">
+            <label for="login-username">Your Secret Name</label>
+            <input type="text" id="login-username" placeholder="e.g. lovely_dreamer" required autocomplete="username">
+          </div>
+          
+          <div class="input-group">
+            <label for="login-password">Private Key (Password)</label>
+            <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+          
+          <button type="submit" class="wax-stamp-btn">
+            <span>Unlock Diary</span>
+          </button>
+        </form>
+        
+        <div class="form-footer">
+          <p>First time visiting? <a href="#" id="go-to-register" class="vintage-link">Create a new key here</a></p>
+        </div>
+      </section>
+
+      <!-- Registration Section -->
+      <section id="register-section" class="form-container hidden">
+        <h2 class="section-title">Register a New Journal Key</h2>
+        <p class="section-desc">Create your lovely profile to begin your writing journey.</p>
+        
+        <form id="register-form">
+          <div class="input-group">
+            <label for="register-username">Choose a Secret Name</label>
+            <input type="text" id="register-username" placeholder="e.g. lovely_dreamer" required autocomplete="username">
+          </div>
+          
+          <div class="input-group">
+            <label for="register-password">Create Private Key</label>
+            <input type="password" id="register-password" placeholder="Min. 4 characters" required autocomplete="new-password">
+          </div>
+          
+          <button type="submit" class="wax-stamp-btn register-theme">
+            <span>Craft Account</span>
+          </button>
+        </form>
+        
+        <div class="form-footer">
+          <p>Already have an account? <a href="#" id="go-to-login" class="vintage-link">Unlock existing journal</a></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="cozy-footer">
+    <p>© 2026 Crafted with 🌸 and vintage lace</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
